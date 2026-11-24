@@ -136,6 +136,7 @@ if (isset($_POST['addFavoriteArtist'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="assets/css/style.css">
+    <script src="script.js"></script>
 </head>
 
 <body>
@@ -207,31 +208,35 @@ if (isset($_POST['addFavoriteArtist'])) {
                             </a></td>
                     </tr>
                     <tr>
-                        <td> Favoritartister:</td>
                         <td>
-                            <?php
-                            $favoriteArtists = getFavoriteArtists($row_Recordset1['user_id']);
-                            if ($favoriteArtists->rowCount() > 0) {
-                                while ($artist = $favoriteArtists->fetch(PDO::FETCH_ASSOC)) {
-                                    echo htmlspecialchars($artist['artistname']) . "<br>";
-                                    echo htmlspecialchars($artist['genre']) . "<br>";
-                                    echo '<img src="uploads/' . htmlspecialchars($artist['image']) . '" width="100" height="100" alt="Artistbild"><br>';
+                            <button type="button" onclick="toggleArtists(<?php echo $row_Recordset1['user_id']; ?>)">Visa/Dölj favoritartister</button>
+                            <div id="favoriteArtists-<?php echo $row_Recordset1['user_id']; ?>" style="display: none;">
+                                <?php
+                                $favoriteArtists = getFavoriteArtists($row_Recordset1['user_id']);
+                                if ($favoriteArtists->rowCount() > 0) {
+                                    while ($artist = $favoriteArtists->fetch(PDO::FETCH_ASSOC)) {
+
+                                        echo htmlspecialchars($artist['artistname']) . "<br>";
+                                        echo htmlspecialchars($artist['genre']) . "<br>";
+                                        echo '<img src="uploads/' . htmlspecialchars($artist['image']) . '" width="100" height="100" alt="Artistbild"><br>';
+                                    }
+                                } else {
+                                    echo "No favorite artists.";
                                 }
-                            } else {
-                                echo "No favorite artists.";
-                            }
-                            ?>
+                                ?>
+
                         </td>
-                    </tr>
-
-
-                </form>
-
-            <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
-
-
-        </table>
     </div>
+    </tr>
+
+
+    </form>
+
+<?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
+
+
+</table>
+</div>
 </body>
 
 </html>

@@ -101,25 +101,28 @@ if (isset($_POST['delete'])) {
         </form>
     </div>
 
+
     <?php do { ?>
-        <table>
-            <tr>
+
+        <div class="favorite-artistcards">
+            <form method="post" action="">
                 <input type="hidden" name="artist_id" value="<?php echo $row_Recordset1['artist_id']; ?>">
-                <td><?php echo $row_Recordset1['artistname']; ?></td>
-            </tr>
-            <tr>
-                <td><?php echo nl2br($row_Recordset1['genre']); ?></td>
-            </tr>
-            <tr>
-                <td><img src="uploads/<?php echo htmlspecialchars($row_Recordset1['image']); ?>"
-                        width="100"
-                        height="100"
-                        alt="Artistbild"></td>
-            </tr>
-            <tr>
-                <td colspan="2"><input type="submit" name="delete" id="delete" value="delete"></td>
-            </tr>
-        </table>
+                <h4><?php echo $row_Recordset1['artistname']; ?></h4>
+
+
+                <p><?php echo nl2br($row_Recordset1['genre']); ?></p>
+
+
+                <img src="uploads/<?php echo htmlspecialchars($row_Recordset1['image']); ?>"
+                    width="100"
+                    height="100"
+                    alt="Artistbild">
+
+
+                <input type="submit" name="delete" id="delete" value="delete">
+            </form>
+
+        </div>
     <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
 
 

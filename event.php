@@ -17,19 +17,27 @@ if (isset($_POST['submit'])) {
         isset($_POST['eventname'])
         && isset($_POST['date'])
         && isset($_POST['price'])
+        && isset($_POST['place'])
+        && isset($_POST['country'])
         && ($_POST["eventname"] != "")
         && ($_POST["date"] != "")
         && ($_POST["price"] != "")
+        && ($_POST["place"] != "")
+        && ($_POST["country"] != "")
     ) {
 
         $eventname = filter_input(INPUT_POST, "eventname", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $date = filter_input(INPUT_POST, "date", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $price = filter_input(INPUT_POST, "price", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $place = filter_input(INPUT_POST, "place", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $country = filter_input(INPUT_POST, "country", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
         $data = [
             'eventname' => $eventname,
             'date' => $date,
-            'price' => $price
+            'price' => $price,
+            'place' => $place,
+            'country' => $country
         ];
 
 
@@ -37,6 +45,8 @@ if (isset($_POST['submit'])) {
             $_SESSION['eventname'] = $eventname;
             $_SESSION['date'] = $date;
             $_SESSION['price'] = $price;
+            $_SESSION['place'] = $place;
+            $_SESSION['country'] = $country;
             header("Location: " . $_SERVER['PHP_SELF']);
         } else {
             $error = true;
@@ -73,13 +83,24 @@ if (isset($_POST['submit'])) {
             <label for="eventname">eventname:</label>
             <input type="text" id="eventname" name="eventname" required>
             <br>
+            <label for="artist">artist:</label>
+            <input type="text" id="artist" name="artist" required>
+            <br>
             <label for="date">date:</label>
             <input type="text" id="date" name="date" required>
             <br>
             <label for="price">price:</label>
             <input type="text" id="price" name="price" required>
             <br>
+            <label for="place">place:</label>
+            <input type="text" id="place" name="place" required>
+            <br>
+            <label for="country">country:</label>
+            <input type="text" id="country" name="country" required>
+            <br>
+
             <input type="submit" id="submit" name="submit">
+
         </form>
     </div>
 

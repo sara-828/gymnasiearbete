@@ -208,12 +208,14 @@ function addevent($data)
 {
     global $forum;
 
-    $sql = "INSERT INTO event(eventname, date, price) VALUES (:eventname, :date, :price)";
+    $sql = "INSERT INTO event(eventname, date, price, place, country) VALUES (:eventname, :date, :price, :place, :country)";
     $stmt = $forum->prepare($sql);
 
     $stmt->bindValue(':eventname', $data['eventname']);
     $stmt->bindValue(':date', $data['date']);
     $stmt->bindValue(':price', $data['price']);
+    $stmt->bindValue(':place', $data['place']);
+    $stmt->bindValue(':country', $data['country']);
 
     try {
         return $stmt->execute();

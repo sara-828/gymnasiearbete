@@ -52,7 +52,7 @@ if (isset($_POST['add'])) {
                 <tr>
                     <td><input type="hidden" name="artist_id" value="<?php echo $row_Recordset1['artist_id']; ?>">
                         <?php echo ($row_Recordset1['artistname']); ?></td>
-                    <td><?php echo $row_Recordset1['artistname']; ?></td>
+                
                     <br>
                     <td><?php echo nl2br($row_Recordset1['genre']); ?></td>
 

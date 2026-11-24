@@ -90,6 +90,7 @@ if (isset($_POST['delete'])) {
             <input type="submit" id="submit" name="submit">
         </form>
     </div>
+    <h2>Trips</h2>
 
     <table>
         <tr>
@@ -97,9 +98,9 @@ if (isset($_POST['delete'])) {
             <th>enddate</th>
             <th>createdby</th>
         </tr>
-    </table>
+   
 
-    <h1>Trips</h1>
+    
 
     <?php do { ?>
         <tr>
@@ -114,6 +115,8 @@ if (isset($_POST['delete'])) {
         </tr>
     <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
 
+
+     </table>
 </body>
 
 </html>
