@@ -17,7 +17,7 @@ function login($username, $password)
 {
     global $forum;
 
-    $sql = "SELECT * FROM users WHERE username = :username";
+    $sql = "SELECT * FROM employee WHERE username = :username";
 
     $stmt = $forum->prepare($sql);
     $stmt->bindValue(':username', $username);
@@ -208,12 +208,11 @@ function addevent($data)
 {
     global $forum;
 
-    $sql = "INSERT INTO event(eventname, date, price, place, country) VALUES (:eventname, :date, :price, :place, :country)";
+    $sql = "INSERT INTO event(eventname, date, place, country) VALUES (:eventname, :date, :place, :country)";
     $stmt = $forum->prepare($sql);
 
     $stmt->bindValue(':eventname', $data['eventname']);
     $stmt->bindValue(':date', $data['date']);
-    $stmt->bindValue(':price', $data['price']);
     $stmt->bindValue(':place', $data['place']);
     $stmt->bindValue(':country', $data['country']);
 
@@ -240,4 +239,24 @@ function getEmployees()
     $stmt = $forum->prepare($sql);
     $stmt->execute();
     return $stmt;
+}
+function addEmployee($data)
+{
+    global $forum;
+
+    $sql = "INSERT INTO employee(username, Name, email, password, role) VALUES (:username, :Name, :email, :password, :role)";
+    $stmt = $forum->prepare($sql);
+
+    $stmt->bindValue(':username', $data['username']);
+    $stmt->bindValue(':Name', $data['Name']);
+    $stmt->bindValue(':email', $data['email']);
+    $stmt->bindValue(':password', $data['password']);
+    $stmt->bindValue(':role', $data['role']);
+
+    try {
+        return $stmt->execute();
+    } catch (Exception $e) {
+        echo "Error: " . $e->getMessage();
+        return false;
+    }
 }

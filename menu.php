@@ -15,6 +15,8 @@
 
     <p><a href="users.php">users</a></p>
 
+    <p><a href="employees.php">employees</a></p>
+
     <p><a href="event.php">events</a></p>
 
     <p><a href="artists.php">artists</a></p>

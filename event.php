@@ -16,26 +16,23 @@ if (isset($_POST['submit'])) {
     if (
         isset($_POST['eventname'])
         && isset($_POST['date'])
-        && isset($_POST['price'])
         && isset($_POST['place'])
         && isset($_POST['country'])
         && ($_POST["eventname"] != "")
         && ($_POST["date"] != "")
-        && ($_POST["price"] != "")
         && ($_POST["place"] != "")
         && ($_POST["country"] != "")
     ) {
 
         $eventname = filter_input(INPUT_POST, "eventname", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $date = filter_input(INPUT_POST, "date", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $price = filter_input(INPUT_POST, "price", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $place = filter_input(INPUT_POST, "place", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $country = filter_input(INPUT_POST, "country", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
         $data = [
             'eventname' => $eventname,
             'date' => $date,
-            'price' => $price,
+    
             'place' => $place,
             'country' => $country
         ];
@@ -44,7 +41,7 @@ if (isset($_POST['submit'])) {
         if (addEvent($data)) {
             $_SESSION['eventname'] = $eventname;
             $_SESSION['date'] = $date;
-            $_SESSION['price'] = $price;
+
             $_SESSION['place'] = $place;
             $_SESSION['country'] = $country;
             header("Location: " . $_SERVER['PHP_SELF']);
@@ -70,6 +67,7 @@ if (isset($_POST['submit'])) {
     <nav>
         <ul>
             <li><a href="menu.php">Menu</a></li>
+            <li><a href="employees.php">Employees</a></li>
             <li><a href="users.php">Users</a></li>
             <li><a href="artists.php">Artists</a></li>
             <li><a href="event.php">Events</a></li>
@@ -89,9 +87,6 @@ if (isset($_POST['submit'])) {
             <label for="date">date:</label>
             <input type="text" id="date" name="date" required>
             <br>
-            <label for="price">price:</label>
-            <input type="text" id="price" name="price" required>
-            <br>
             <label for="place">place:</label>
             <input type="text" id="place" name="place" required>
             <br>
@@ -110,6 +105,7 @@ if (isset($_POST['submit'])) {
                 <tr>
                     <td>Event ID: <?php echo $row_Recordset1['event_id']; ?></td>
                     <input type="hidden" name="event_id" value="<?php echo $row_Recordset1['event_id']; ?>">
+                    <input type="hidden" name="artist_id" value="<?php echo $row_Recordset1['artist_id']; ?>">
                     <td><input class="textFiled" name="eventname" type="text" id="eventname" value="<?php echo $row_Recordset1['eventname']; ?>"></td>
                     <td><input class="textFiled" name="date" type="text" id="date" value="<?php echo $row_Recordset1['date']; ?>"></td>
                     <td><input class="textFiled" name="price" type="text" id="price" value="<?php echo $row_Recordset1['price']; ?>"></td>

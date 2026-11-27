@@ -78,6 +78,7 @@ if (isset($_POST['delete'])) {
     <nav>
         <ul>
             <li><a href="menu.php">Menu</a></li>
+            <li><a href="employees.php">Employees</a></li>
             <li><a href="users.php">Users</a></li>
             <li><a href="artists.php">Artists</a></li>
             <li><a href="event.php">Events</a></li>
