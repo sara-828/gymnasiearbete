@@ -234,7 +234,7 @@ function getEvents()
 
 function getEmployees()
 {
-    $sql = "select * from employees";
+    $sql = "select * from employee";
     global $forum;
     $stmt = $forum->prepare($sql);
     $stmt->execute();

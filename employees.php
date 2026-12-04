@@ -3,11 +3,16 @@
 require_once 'assets/functions.php';
 
 session_start();
+if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
+    header('Location: index.php');
+    exit();
+}
+
 $error = false;
 
-//$records = getEmployees();
+$records = getEmployees();
 
-if(isset($_POST['submit'])) {
+if (isset($_POST['submit'])) {
     if (
         isset($_POST['username'])
         && isset($_POST['Name'])
@@ -64,7 +69,7 @@ if(isset($_POST['submit'])) {
 <body>
 
 
-<nav>
+    <nav>
         <ul>
             <li><a href="menu.php">Menu</a></li>
             <li><a href="employees.php">Employees</a></li>
@@ -106,8 +111,38 @@ if(isset($_POST['submit'])) {
             <input type="submit" id="submit" name="submit">
         </form>
     </div>
+    <table>
+        <tr>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Password</th>
+            <th colspan="2">Actions</th>
+        </tr>
 
 
+        <?php do { ?>
+            <form method="post">
+
+                <tr>
+                    <td>User ID: <?php echo $row_Recordset1['employee_id']; ?> <input type="hidden" name="user_id" value="<?php echo $row_Recordset1['employee_id']; ?>"></td>
+                    <td><input class="textFiled" name="username" type="text" id="username" value="<?php echo $row_Recordset1['username']; ?>"></td>
+                    <td><input class="name" name="name" type="text" id="name" value="<?php echo $row_Recordset1['name']; ?>"></td>
+                    <td><input class="textFiled" name="email" type="text" id="email" value="<?php echo $row_Recordset1['email']; ?>"></td>
+                    <td><input class="textFiled" name="role" type="text" id="role" value="<?php echo $row_Recordset1['role']; ?>"></td>
+                    <td><input class="textFiled" name="password" type="password" id="password"></td>
+                    <td colspan="2"><input type="submit" name="save" id="save" value="save"></td>
+                    <td colspan="2"><input type="submit" name="delete" id="delete" value="delete"></td>
+                </tr>
+
+
+            </form>
+
+        <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
+
+    </table>
 </body>
 
 </html>

@@ -1,5 +1,11 @@
 <?php
 require_once 'assets/functions.php';
+session_start();
+if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
+    header('Location: index.php');
+    exit();
+}
+
 $records = getTrips();
 
 if ($records->rowCount() > 0) {
@@ -99,25 +105,25 @@ if (isset($_POST['delete'])) {
             <th>enddate</th>
             <th>createdby</th>
         </tr>
-   
-
-    
-
-    <?php do { ?>
-        <tr>
-            <td><?php echo $row_Recordset1['startdate']; ?></td>
-            <td><?php echo $row_Recordset1['enddate']; ?></td>
-            <td><?php echo $row_Recordset1['createdby']; ?></td>
-        </tr>
-        <br>
-
-        <tr>
-            <td colspan="2"><input type="submit" name="delete" id="delete" value="delete"></td>
-        </tr>
-    <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
 
 
-     </table>
+
+
+        <?php do { ?>
+            <tr>
+                <td><?php echo $row_Recordset1['startdate']; ?></td>
+                <td><?php echo $row_Recordset1['enddate']; ?></td>
+                <td><?php echo $row_Recordset1['createdby']; ?></td>
+            </tr>
+            <br>
+
+            <tr>
+                <td colspan="2"><input type="submit" name="delete" id="delete" value="delete"></td>
+            </tr>
+        <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
+
+
+    </table>
 </body>
 
 </html>

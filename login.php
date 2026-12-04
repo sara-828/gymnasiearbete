@@ -9,7 +9,7 @@ if (isset($_POST['submit'])) {
 
     if (login($username, $password)) {
         $_SESSION['username'] = $username;
-        $_SESSION['password'] = $password;
+        $_SESSION['logged'] = true;
         header('Location: menu.php');
         exit();
     } else {
@@ -31,7 +31,7 @@ if (isset($_POST['submit'])) {
 <body>
     <h2>Login</h2>
     <div class="form-container">
-        
+
         <form method="post" action="">
             <label for="username">Username:</label>
             <input type="text" id="username" name="username" required>
@@ -41,7 +41,7 @@ if (isset($_POST['submit'])) {
             <br>
             <input type="submit" id="submit" name="submit">
         </form>
-        
+
     </div>
     <p> <a href="signup.php">Saknar du konto?</a></p>
 </body>

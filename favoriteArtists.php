@@ -1,5 +1,10 @@
 <?php
 require_once 'assets/functions.php';
+session_start();
+if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
+    header('Location: index.php');
+    exit();
+}
 
 $records = getArtists();
 
@@ -25,7 +30,6 @@ if (isset($_POST['add'])) {
 
     if (addFavoriteArtist($data)) {
         $meddelamde = "Artist har lagts till i favoriter!";
-        
     } else {
         $meddelamde = "Något gick fel. Försök igen.";
     }
@@ -52,7 +56,7 @@ if (isset($_POST['add'])) {
                 <tr>
                     <td><input type="hidden" name="artist_id" value="<?php echo $row_Recordset1['artist_id']; ?>">
                         <?php echo ($row_Recordset1['artistname']); ?></td>
-                
+
                     <br>
                     <td><?php echo nl2br($row_Recordset1['genre']); ?></td>
 
