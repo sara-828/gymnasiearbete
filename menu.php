@@ -20,18 +20,15 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
 <body>
     <h1>Databasanvändare</h1>
 
-    <p><a href="trip.php">trips</a></p>
-
-    <p><a href="users.php">users</a></p>
-
-    <p><a href="employees.php">employees</a></p>
-
-    <p><a href="event.php">events</a></p>
-
-    <p><a href="artists.php">artists</a></p>
-
-    <p><a href="logout.php">logga ut</a></p>
-
+        <ul>
+            <li><a href="menu.php">Menu</a></li>
+            <li><a href="employees.php">Employees</a></li>
+            <li><a href="users.php">Users</a></li>
+            <li><a href="artists.php">Artists</a></li>
+            <li><a href="event.php">Events</a></li>
+            <li><a href="trip.php">Trips</a></li>
+            <li><a href="logout.php">Logout</a></li>
+        </ul>
 
 </body>
 

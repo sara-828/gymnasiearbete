@@ -2,6 +2,15 @@
     padding: 0;
     
 }
+/*
+Body {
+   background-image: url("../../Logo.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #000000;
+    background-position: center;
+
+}*/
 
 nav {
     background-color: #4b3650;
@@ -63,6 +72,15 @@ input[type=submit] {
     border-radius: 4px;
     cursor: pointer;
 }
+input[type=date] {
+    width: 100%;
+    padding: 10px 16px;
+    margin: 6px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
 .form-container {
     width: 30%;
     margin: 0 auto;
@@ -75,8 +93,13 @@ input[type=submit] {
     justify-content: center;
 }
 .table-container {
-    width: 80%;
+    width: 100%;
     margin: 20px auto;
+    display: flex;
+    justify-content: center;
+}
+.table-container table {
+    width: 100%;
     border-collapse: collapse;
 }
 .favorite-artistcards {

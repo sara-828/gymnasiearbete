@@ -197,9 +197,10 @@ if (isset($_POST['addFavoriteArtist'])) {
             </tr>
 
             <?php do { ?>
-                <form method="post">
+                <tr>
+                    <form method="post">
 
-                    <tr>
+
                         <td>User ID: <?php echo $row_Recordset1['user_id']; ?> <input type="hidden" name="user_id" value="<?php echo $row_Recordset1['user_id']; ?>"></td>
 
                         <td><input class="textFiled" name="username" type="text" id="username" value="<?php echo $row_Recordset1['username']; ?>"></td>
@@ -209,36 +210,37 @@ if (isset($_POST['addFavoriteArtist'])) {
                         <td><input class="textFiled" name="password" type="password" id="password"></td>
                         <td colspan="2"><input type="submit" name="save" id="save" value="save"></td>
                         <td colspan="2"><input type="submit" name="delete" id="delete" value="delete"></td>
-                    </tr>
-                    <tr>
-                        <td><a href="favoriteArtists.php?user_id=<?php echo htmlspecialchars($row_Recordset1['user_id']); ?>" class="knapp">
-                                configureFavoriteArtists
-                            </a></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <button type="button" onclick="toggleArtists(<?php echo $row_Recordset1['user_id']; ?>)">Visa/Dölj favoritartister</button>
-                            <div id="favoriteArtists-<?php echo $row_Recordset1['user_id']; ?>" style="display: none;">
-                                <?php
-                                $favoriteArtists = getFavoriteArtists($row_Recordset1['user_id']);
-                                if ($favoriteArtists->rowCount() > 0) {
-                                    while ($artist = $favoriteArtists->fetch(PDO::FETCH_ASSOC)) {
+                </tr>
+                <tr>
+                    <td><a href="favoriteArtists.php?user_id=<?php echo htmlspecialchars($row_Recordset1['user_id']); ?>" class="knapp">
+                            configureFavoriteArtists
+                        </a></td>
+                </tr>
+                <tr>
+                    <td>
+                        <button type="button" onclick="toggleArtists(<?php echo $row_Recordset1['user_id']; ?>)">Visa/Dölj favoritartister</button>
+                        <div id="favoriteArtists-<?php echo $row_Recordset1['user_id']; ?>" style="display: none;">
+                            <?php
+                            $favoriteArtists = getFavoriteArtists($row_Recordset1['user_id']);
+                            if ($favoriteArtists->rowCount() > 0) {
+                                while ($artist = $favoriteArtists->fetch(PDO::FETCH_ASSOC)) {
 
-                                        echo htmlspecialchars($artist['artistname']) . "<br>";
-                                        echo htmlspecialchars($artist['genre']) . "<br>";
-                                        echo '<img src="uploads/' . htmlspecialchars($artist['image']) . '" width="100" height="100" alt="Artistbild"><br>';
-                                    }
-                                } else {
-                                    echo "No favorite artists.";
+                                    echo htmlspecialchars($artist['artistname']) . "<br>";
+                                    echo htmlspecialchars($artist['genre']) . "<br>";
+                                    echo '<img src="uploads/' . htmlspecialchars($artist['image']) . '" width="100" height="100" alt="Artistbild"><br>';
                                 }
-                                ?>
+                            } else {
+                                echo "No favorite artists.";
+                            }
+                            ?>
 
-                        </td>
+                    </td>
     </div>
-    </tr>
+
 
 
     </form>
+    </tr>
 
 <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
 

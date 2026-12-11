@@ -131,11 +131,10 @@ function addTrip($data)
 {
     global $forum;
 
-    $sql = "INSERT INTO trip(trip_id, event_id, createdby, startdate, enddate) VALUES (:trip_id, :event_id, :createdby, :startdate, :enddate)";
+    $sql = "INSERT INTO trip(event_id, createdby, startdate, enddate) VALUES (:event_id, :createdby, :startdate, :enddate)";
     //INSERT INTO `trip`(`trip_id`, `event_id`, `createdby`, `startdate`, `enddate`) VALUES 
     $stmt = $forum->prepare($sql);
 
-    $stmt->bindValue(':trip_id', $data['trip_id']);
     $stmt->bindValue(':event_id', $data['event_id']);
     $stmt->bindValue(':createdby', $data['createdby']);
     $stmt->bindValue(':startdate', $data['startdate']);
@@ -149,7 +148,7 @@ function addTrip($data)
 
 function getTrips()
 {
-    $sql = "select * from trip";
+    $sql = "select * from trip INNER JOIN event ON trip.event_id = event.event_id";
 
     global $forum;
     $stmt = $forum->prepare($sql);
@@ -208,10 +207,11 @@ function addevent($data)
 {
     global $forum;
 
-    $sql = "INSERT INTO event(eventname, date, place, country) VALUES (:eventname, :date, :place, :country)";
+    $sql = "INSERT INTO event(eventname, artist_id, date, place, country) VALUES (:eventname, :artist_id, :date, :place, :country)";
     $stmt = $forum->prepare($sql);
 
     $stmt->bindValue(':eventname', $data['eventname']);
+    $stmt->bindValue(':artist_id', $data['artist_id']);
     $stmt->bindValue(':date', $data['date']);
     $stmt->bindValue(':place', $data['place']);
     $stmt->bindValue(':country', $data['country']);
@@ -225,7 +225,7 @@ function addevent($data)
 
 function getEvents()
 {
-    $sql = "select * from event";
+    $sql = "select * from event INNER JOIN artists ON event.artist_id = artists.artist_id ";
     global $forum;
     $stmt = $forum->prepare($sql);
     $stmt->execute();
@@ -252,6 +252,36 @@ function addEmployee($data)
     $stmt->bindValue(':email', $data['email']);
     $stmt->bindValue(':password', $data['password']);
     $stmt->bindValue(':role', $data['role']);
+
+    try {
+        return $stmt->execute();
+    } catch (Exception $e) {
+        echo "Error: " . $e->getMessage();
+        return false;
+    }
+}
+function deleteEmployee($employee_id)
+{
+    global $forum;
+
+    $sql = "DELETE FROM employee WHERE employee_id = :employee_id";
+    $stmt = $forum->prepare($sql);
+    $stmt->bindValue(':employee_id', $employee_id);
+    return $stmt->execute();
+}
+function updateEmployee($data)
+{
+    global $forum;
+
+    $sql = "UPDATE employee SET username = :username, Name = :Name, email = :email, password = :password, role = :role WHERE employee_id = :employee_id";
+    $stmt = $forum->prepare($sql);
+
+    $stmt->bindValue(':username', $data['username']);
+    $stmt->bindValue(':Name', $data['Name']);
+    $stmt->bindValue(':email', $data['email']);
+    $stmt->bindValue(':password', $data['password']);
+    $stmt->bindValue(':role', $data['role']);
+    $stmt->bindValue(':employee_id', $data['employee_id']);
 
     try {
         return $stmt->execute();

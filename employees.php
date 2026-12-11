@@ -55,6 +55,29 @@ if (isset($_POST['submit'])) {
         $error = true;
     }
 }
+
+if (isset($_POST['save'])) {
+
+    $user_id = filter_input(INPUT_POST, "user_id", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    $username = filter_input(INPUT_POST, "username", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    $name = filter_input(INPUT_POST, "name", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    $email = filter_input(INPUT_POST, "email", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    $role = filter_input(INPUT_POST, "role", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    $password = filter_input(INPUT_POST, "password", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+
+    $data = [
+        'user_id' => $user_id,
+        'username' => $username,
+        'name' => $name,
+        'email' => $email,
+        'role' => $role,
+        'password' => $password
+    ];
+
+    updateEmployee($data);
+
+    header("Location: employees.php");
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -85,7 +108,7 @@ if (isset($_POST['submit'])) {
 
     <?php
     if ($error)
-        echo "<p> Kontrollera dina uppgifter</p>";
+        echo "<p> Kontrollera uppgifterna</p>";
     ?>
     <div class="form-container">
         <form method="post" action="">
@@ -111,23 +134,26 @@ if (isset($_POST['submit'])) {
             <input type="submit" id="submit" name="submit">
         </form>
     </div>
-    <table>
-        <tr>
-            <th>User ID</th>
-            <th>Username</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Password</th>
-            <th colspan="2">Actions</th>
-        </tr>
+
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Employee ID</th>
+                <th>Username</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Password</th>
+            </tr>
 
 
-        <?php do { ?>
-            <form method="post">
+            <?php do { ?>
 
                 <tr>
-                    <td>User ID: <?php echo $row_Recordset1['employee_id']; ?> <input type="hidden" name="user_id" value="<?php echo $row_Recordset1['employee_id']; ?>"></td>
+                    <form method="post">
+
+                <tr>
+                    <td>Employee ID: <?php echo $row_Recordset1['employee_id']; ?> <input type="hidden" name="user_id" value="<?php echo $row_Recordset1['employee_id']; ?>"></td>
                     <td><input class="textFiled" name="username" type="text" id="username" value="<?php echo $row_Recordset1['username']; ?>"></td>
                     <td><input class="name" name="name" type="text" id="name" value="<?php echo $row_Recordset1['name']; ?>"></td>
                     <td><input class="textFiled" name="email" type="text" id="email" value="<?php echo $row_Recordset1['email']; ?>"></td>
@@ -138,11 +164,14 @@ if (isset($_POST['submit'])) {
                 </tr>
 
 
-            </form>
+                </form>
+                </tr>
 
-        <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
+            <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
 
-    </table>
+        </table>
+
+    </div>
 </body>
 
 </html>

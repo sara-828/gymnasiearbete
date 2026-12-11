@@ -8,6 +8,7 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
 
 
 $records = getEvents();
+$records2 = getArtists();
 
 if ($records->rowCount() > 0) {
     $row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC);
@@ -20,22 +21,26 @@ $error = false;
 if (isset($_POST['submit'])) {
     if (
         isset($_POST['eventname'])
+        && isset($_POST['artist_id'])
         && isset($_POST['date'])
         && isset($_POST['place'])
         && isset($_POST['country'])
         && ($_POST["eventname"] != "")
+        && ($_POST["artist_id"] != "")
         && ($_POST["date"] != "")
         && ($_POST["place"] != "")
         && ($_POST["country"] != "")
     ) {
 
         $eventname = filter_input(INPUT_POST, "eventname", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $artist = filter_input(INPUT_POST, "artist_id", FILTER_VALIDATE_INT);
         $date = filter_input(INPUT_POST, "date", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $place = filter_input(INPUT_POST, "place", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $country = filter_input(INPUT_POST, "country", FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
         $data = [
             'eventname' => $eventname,
+            'artist_id' => $artist,
             'date' => $date,
 
             'place' => $place,
@@ -87,10 +92,18 @@ if (isset($_POST['submit'])) {
             <input type="text" id="eventname" name="eventname" required>
             <br>
             <label for="artist">artist:</label>
-            <input type="text" id="artist" name="artist" required>
+            <select name="artist_id" id="artist_id" required>
+                <?php
+                $row_artists = $records2->fetch(PDO::FETCH_ASSOC);
+                do { ?>
+                    <option value="<?php echo $row_artists['artist_id']; ?>"><?php echo $row_artists['artistname']; ?>
+                    </option>
+
+                <?php } while ($row_artists = $records2->fetch(PDO::FETCH_ASSOC)); ?>
+            </select>
             <br>
             <label for="date">date:</label>
-            <input type="text" id="date" name="date" required>
+            <input type="date" id="date" name="date" required>
             <br>
             <label for="place">place:</label>
             <input type="text" id="place" name="place" required>
@@ -104,24 +117,38 @@ if (isset($_POST['submit'])) {
         </form>
     </div>
 
-    <?php do { ?>
-        <form method="post">
-            <table>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Event ID</th>
+                <th>Event Name</th>
+                <th>Artist</th>
+                <th>Date</th>
+                <th>Place</th>
+                <th>Country</th>
+                <th colspan="2">Actions</th>
+            </tr>
+
+            <?php do { ?>
                 <tr>
-                    <td>Event ID: <?php echo $row_Recordset1['event_id']; ?></td>
-                    <input type="hidden" name="event_id" value="<?php echo $row_Recordset1['event_id']; ?>">
-                    <input type="hidden" name="artist_id" value="<?php echo $row_Recordset1['artist_id']; ?>">
-                    <td><input class="textFiled" name="eventname" type="text" id="eventname" value="<?php echo $row_Recordset1['eventname']; ?>"></td>
-                    <td><input class="textFiled" name="date" type="text" id="date" value="<?php echo $row_Recordset1['date']; ?>"></td>
-                    <td><input class="textFiled" name="price" type="text" id="price" value="<?php echo $row_Recordset1['price']; ?>"></td>
-                    <td colspan="2"><input type="submit" name="spara" id="spara" value="spara"></td>
-                    <td colspan="2"><input type="submit" name="delete" id="delete" value="delete"></td>
+                    <form method="post">
+
+                        <td>Event ID: <?php echo $row_Recordset1['event_id']; ?></td>
+                        <input type="hidden" name="event_id" value="<?php echo $row_Recordset1['event_id']; ?>">
+                        <input type="hidden" name="artist_id" value="<?php echo $row_Recordset1['artist_id']; ?>">
+                        <td><input class="textFiled" name="eventname" type="text" id="eventname" value="<?php echo $row_Recordset1['eventname']; ?>"></td>
+                        <td><input class="textFiled" name="artist" type="text" id="artist" value="<?php echo $row_Recordset1['artistname']; ?>"></td>
+                        <td><input class="textFiled" name="date" type="text" id="date" value="<?php echo $row_Recordset1['date']; ?>"></td>
+                        <td><input class="textFiled" name="place" type="text" id="place" value="<?php echo $row_Recordset1['place']; ?>"></td>
+                        <td><input class="textFiled" name="country" type="text" id="country" value="<?php echo $row_Recordset1['country']; ?>"></td>
+                        <td colspan="2"><input type="submit" name="spara" id="spara" value="spara"></td>
+                        <td colspan="2"><input type="submit" name="delete" id="delete" value="delete"></td>
+
+                    </form>
                 </tr>
-            </table>
-        </form>
 
-    <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
-
+            <?php } while ($row_Recordset1 = $records->fetch(PDO::FETCH_ASSOC)); ?>
+        </table>
 </body>
 
 </html>
